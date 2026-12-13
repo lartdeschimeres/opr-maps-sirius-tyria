@@ -29,7 +29,7 @@ Deux cartes interactives pour se promener dans les univers de **Grimdark Future*
 
 ## Utilisation
 
-**En ligne (GitHub Pages)** : dans le dépôt, *Settings → Pages → Source : Deploy from a branch → `main` / `(root)`*. L’application sera disponible à l’adresse `https://[votre-pseudo].github.io/[nom-du-depot]/`.
+**En ligne (GitHub Pages)** : dans le dépôt, *Settings → Pages → Source : Deploy from a branch → `main` / `(root)`*. L’application sera disponible à l’adresse `https://lartdeschimeres.github.io/opr-maps-sirius-tyria//`.
 
 **En local** : ouvrir `index.html` dans un navigateur récent. Le fichier est autonome (aucune connexion, aucun serveur, aucune dépendance externe).
 
@@ -85,4 +85,4 @@ Dans l’application, tout ce qui est interprété est signalé en **orange**.
 
 ## Licence
 
-Le **code** et les contenus originaux de ce dépôt sont publiés sous licence **[à choisir : par exemple MIT]**. Cette licence **ne couvre pas** les contenus de One Page Rules (cartes, illustrations, noms, textes), qui restent soumis aux droits de leurs propriétaires.
+Le **code** et les contenus originaux de ce dépôt sont publiés sous licence MIT. Cette licence **ne couvre pas** les contenus de One Page Rules (cartes, illustrations, noms, textes), qui restent soumis aux droits de leurs propriétaires.
