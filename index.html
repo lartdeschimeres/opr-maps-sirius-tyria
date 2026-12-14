@@ -90,6 +90,28 @@ input[type=search]{width:100%;background:var(--panel2);border:1px solid var(--li
 .m-link{color:#8cc8ff;font-size:13px}
 .m-ok{background:var(--acc);color:#111;border:0;border-radius:8px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
 .m-ok:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.seg-names{margin-right:6px;flex:none;height:30px;align-items:stretch}
+.seg-names button{padding:0 10px;font-size:12px;white-space:nowrap;flex:none}
+.lbl .n2{display:block;font-size:10px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.85;margin-top:1px}
+.item .nm{display:flex;flex-direction:column;min-width:0}
+.item .n2{font-size:11px;color:var(--mut);line-height:1.2}
+.viewer-box{width:min(1100px,96vw);height:min(92vh,920px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.mv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.mv-title b{color:var(--acc);font-size:15px}.mv-title span{color:var(--mut);font-size:13px}
+.mv-ctl{display:flex;gap:6px}
+.mv-ctl button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-size:17px;cursor:pointer;padding:0}
+.mv-ctl button:hover{background:#1b2740}
+#mvVp{position:relative;flex:1;overflow:hidden;background:#0b0f16;cursor:grab;touch-action:none}
+#mvVp.drag{cursor:grabbing}
+#mvStage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#mvImg{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.mv-foot{padding:8px 14px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+.panel .extra{margin-top:6px}
+.detail-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--txt);cursor:pointer;font:inherit}
+.detail-btn:hover{background:#1b2740;border-color:var(--acc)}
+.detail-btn img{width:62px;height:auto;border-radius:5px;flex:none;border:1px solid var(--line)}
+.detail-btn b{color:var(--acc)}
+.detail-btn small{color:var(--mut)}
 .panel a{color:#8cc8ff;text-decoration:underline;text-underline-offset:2px}
 .panel a:hover{color:#bfe0ff}
 .row2{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:2px 0}
@@ -110,6 +132,7 @@ input[type=search]{width:100%;background:var(--panel2);border:1px solid var(--li
   <button class="tab on" data-v="sirius">Secteur Sirius · pseudo-3D</button>
   <button class="tab" data-v="tyria">Tyria · 2D / relief 3D</button>
   <span class="spacer"></span>
+  <div class="seg seg-names" id="nameSeg" title="Langue des noms affichés"><button data-m="both" class="on">VO + VF</button><button data-m="vo">VO</button><button data-m="vf">VF</button></div>
   <button class="tab" id="aboutBtn" title="À propos de ce projet de fan">À propos</button>
   <button class="tab" id="toggleSide">Liste</button>
 </header>
@@ -139,7 +162,7 @@ input[type=search]{width:100%;background:var(--panel2);border:1px solid var(--li
     <div id="labels"></div>
     <div class="hint">Glisser : orbiter (même sous la carte) · Clic droit / Maj : déplacer · Molette : zoom · Clic : fiche</div>
     <div class="legend"><b>Lecture de la carte.</b> Fond = carte du World Book GF (p.13). Les contours des territoires sont extraits de cette image (lissés). <span class="tag-inv">Orange = interprétation</span> : formes des volumes (au-dessus comme en dessous de la carte), épaisseurs, systèmes, wormholes et colonne de la Zone ne viennent pas du livre.</div>
-    <aside class="panel hidden" id="p-sirius"><button class="x" aria-label="Fermer">×</button><h2></h2><div class="sub"></div><div class="body"></div><div class="src"></div><div class="inv"></div></aside>
+    <aside class="panel hidden" id="p-sirius"><button class="x" aria-label="Fermer">×</button><h2></h2><div class="sub"></div><div class="body"></div><div class="extra"></div><div class="src"></div><div class="inv"></div></aside>
   </div>
 </div>
 
@@ -178,7 +201,7 @@ input[type=search]{width:100%;background:var(--panel2);border:1px solid var(--li
     <div class="tip hidden" id="t-tip"></div>
     <div class="hint hidden" id="t3hint">Glisser : orbiter · Clic droit / Maj : déplacer · Molette : zoom · Clic : fiche</div>
     <div class="legend" id="t-legend"></div>
-    <aside class="panel hidden" id="p-tyria"><button class="x" aria-label="Fermer">×</button><h2></h2><div class="sub"></div><div class="body"></div><div class="src"></div><div class="inv"></div></aside>
+    <aside class="panel hidden" id="p-tyria"><button class="x" aria-label="Fermer">×</button><h2></h2><div class="sub"></div><div class="body"></div><div class="extra"></div><div class="src"></div><div class="inv"></div></aside>
   </div>
 </div>
 
@@ -195,6 +218,18 @@ input[type=search]{width:100%;background:var(--panel2);border:1px solid var(--li
       <a class="m-link" href="https://www.onepagerules.com/" target="_blank" rel="noopener">Site officiel One Page Rules ↗</a>
       <button id="fanOk" class="m-ok">J’ai compris</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ CARTE DÉTAILLÉE (fenêtre) ============ -->
+<div id="mapModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mvTitle">
+  <div class="viewer-box">
+    <div class="mv-head">
+      <div class="mv-title"><b id="mvTitle"></b><span id="mvSub"></span></div>
+      <div class="mv-ctl"><button id="mvIn" aria-label="Zoom avant">+</button><button id="mvOut" aria-label="Zoom arrière">−</button><button id="mvFit" aria-label="Ajuster à la fenêtre" title="Ajuster">⤢</button><button id="mvClose" aria-label="Fermer">×</button></div>
+    </div>
+    <div id="mvVp"><div id="mvStage"><img id="mvImg" alt=""></div></div>
+    <div class="mv-foot" id="mvFoot"></div>
   </div>
 </div>
 
@@ -1324,8 +1359,11 @@ function showPanel(el,d){
   $(".body",el).innerHTML = d.body.map(function(p){return "<p>"+p+"</p>"}).join("");
   $(".src",el).innerHTML = d.src?("<b>Source :</b> "+d.src):"";
   var inv=$(".inv",el); inv.innerHTML = d.inv?("<b>Interprétation :</b> "+d.inv):""; inv.style.display = d.inv?"block":"none";
+  var ex=$(".extra",el);if(ex){ex.innerHTML=d.extra||"";var bt=ex.querySelector(".detail-btn");if(bt)bt.addEventListener("click",function(){if(window.openMapViewer)window.openMapViewer(bt.dataset.map,bt)})}
   el.classList.remove("hidden"); el.scrollTop=0;
 }
+function detailBlock(id){var d=window.DETAIL_MAPS&&window.DETAIL_MAPS[id];if(!d)return "";
+  return '<button class="detail-btn" type="button" data-map="'+id+'"><img src="'+d.thumb+'" alt=""><span><b>Ouvrir la carte détaillée</b><br><small>'+d.short+'</small></span></button>'}
 function hash2(ix,iy,s){var h=Math.imul(ix,374761393)+Math.imul(iy,668265263)+Math.imul(s,982451653);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296}
 function vnoise(x,y,s){var ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,a=hash2(ix,iy,s),b=hash2(ix+1,iy,s),c=hash2(ix,iy+1,s),d=hash2(ix+1,iy+1,s),u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
 /* distance signée (positive à l’intérieur) à un ensemble d’anneaux */
@@ -1349,6 +1387,27 @@ function poleOf(rings){
 }
 function ringArea(r){var a=0;for(var i=0;i<r.length;i++){var p=r[i],q=r[(i+1)%r.length];a+=p[0]*q[1]-q[0]*p[1]}return Math.abs(a)/2}
 function inPoly(x,y,p){var c=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var xi=p[i][0],yi=p[i][1],xj=p[j][0],yj=p[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+
+/* ---------- noms VO / VF ---------- */
+var NAMEMODE="both", NAME_CBS=[], NM_HTML='<span class="n1"></span><span class="n2"></span>';
+try{var _nm=sessionStorage.getItem("nameMode");if(_nm==="vo"||_nm==="vf"||_nm==="both")NAMEMODE=_nm}catch(e){}
+function _same(a,b){return !!a&&!!b&&a.toLowerCase()===b.toLowerCase()}
+function nameInfo(o){var vo=o.name,fr=o.fr||"";
+  if(NAMEMODE==="vo")return {n1:vo,n2:""};
+  if(NAMEMODE==="vf")return {n1:fr||vo,n2:fr?"":"VF non attestée"};
+  return {n1:vo,n2:(fr&&!_same(fr,vo))?fr:""}}
+function setNm(el,o){var ni=nameInfo(o),a=el.querySelector(".n1"),b=el.querySelector(".n2");a.textContent=ni.n1;b.textContent=ni.n2;b.style.display=ni.n2?"block":"none"}
+function tipName(o){var fr=o.fr||"";return NAMEMODE==="vo"?o.name:(NAMEMODE==="vf"?(fr||o.name):((fr&&!_same(fr,o.name))?o.name+" · "+fr:o.name))}
+function panelNames(o,extra){var vo=o.name,fr=o.fr||"",name,sub;
+  if(NAMEMODE==="vo"){name=vo;sub=""}
+  else if(NAMEMODE==="vf"){name=fr||vo;sub=fr?(_same(fr,vo)?"":"VO : "+vo):"VF non attestée dans la traduction"}
+  else{name=vo;sub=fr?(_same(fr,vo)?"":"VF : "+fr):"VF non attestée dans la traduction"}
+  if(extra)sub=sub?sub+" · "+extra:extra;
+  return {name:name,sub:sub}}
+function setNameMode(m){NAMEMODE=m;try{sessionStorage.setItem("nameMode",m)}catch(e){}
+  document.querySelectorAll("#nameSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.m===m)});
+  NAME_CBS.forEach(function(f){f()})}
+document.querySelectorAll("#nameSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.m===NAMEMODE);b.addEventListener("click",function(){setNameMode(b.dataset.m)})});
 
 /* ---------- onglets ---------- */
 var activeView="sirius";
@@ -1374,7 +1433,7 @@ var FACTIONS=[
  {id:"havoc",name:"Havoc Brothers",fr:"Frères du Ravage",color:"#3fae7a",h:9,
   body:["Ce qui reste de Frères de Bataille corrompus par les forces du Ravage. À l’arrivée dans le secteur Sirius, la flotte du Fondateur s’est dispersée ; des équipages isolés et désespérés ont accepté le pacte des Dieux du Ravage : leur allégeance contre une chance de survivre.", "Ils ont retrouvé d’autres rescapés pour les convertir (ou les tuer), en vivant de pillage et de piraterie. Au contact des Frères de Bataille, la guerre a éclaté, et des renégats ont rejoint leur camp, parfois par détachements entiers. Leurs domaines forment une mosaïque de pillards, de planètes et de fiefs, en bandes indépendantes.", "Les Dieux du Ravage s’intéressent à la Radiance et poussent les bandes à explorer la Zone ; les mutations dues à l’exposition sont vues comme des faveurs. Beaucoup craignent qu’un jour ces bandes s’unissent."],
   src:"<a href=\"https://www.onepagerules.com/factions/havoc-brothers\" target=\"_blank\" rel=\"noopener\">OPR · Havoc Brothers</a> (site officiel, reformulé)"},
- {id:"protect",name:"Protectorates",color:"#c79a5b",h:12,
+ {id:"protect",name:"Protectorates",fr:"Protectorats",color:"#c79a5b",h:12,
   body:["Territoire où se trouvent les Frères de Bataille, de l’autre côté de la Zone par rapport au Human Cluster. Ils y toisent leurs cousins humains avec dédain.","Des disciples du Conduit y ont aussi mené les recherches qui ont donné les Frères Primaires, dont les modifications génétiques améliorent le combat mais abrègent la vie.","Les laboratoires des Protectorats, où les Custodiens étudiaient la Zone pour y adapter l’organisme humain, sont aussi à l’origine des Hommes-Rats (voir leur fiche)."],
   src:"World Book GF p.9 et p.19-20 (texte en colonnes, à relire) ; laboratoires et Hommes-Rats : <a href=\"https://www.onepagerules.com/factions/ratmen-clans\" target=\"_blank\" rel=\"noopener\">OPR · Ratmen Clans</a>."},
  {id:"dwarf",name:"Dwarf Guilds",fr:"Guildes Naines",color:"#3b78e0",h:10,
@@ -1395,8 +1454,8 @@ var FACTIONS=[
  {id:"jackals",name:"Jackals",fr:"Chacals",color:"#8cc96a",h:7,
   body:["Peuple récemment sorti de son monde natal pour entrer sur la scène galactique, entouré de voisins puissants et souvent agressifs.","Leur monde se prête mal aux vaisseaux spatiaux : des wormholes artificiels y relient la surface à d’autres planètes d’un simple pas. Beaucoup de Chacals en profitent pour tenter leur chance dans la galaxie, et les voyageurs y font étape."],
   src:"World Book GF p.10 et p.33."},
- {id:"humans",name:"Human Cluster",color:"#f0c24b",h:16,
-  body:["Les humains sont arrivés dans le secteur il y a seulement quelques générations : une coalition de survivants fuyant une guerre civile sanglante. Leurs premières colonies sont devenues de vastes cités soutenues par des mondes miniers et agricoles.","On y trouve la Human Defence Force, mais aussi les Blessed Sisters, un ordre religieux et militaire dont les monastères parsèment l’Amas. Ovolith, monde si miné qu’il est plus tunnel que roche, se trouve ici."],
+ {id:"humans",name:"Human Cluster",fr:"Agrégat Humain",color:"#f0c24b",h:16,
+  body:["Les humains sont arrivés dans le secteur il y a seulement quelques générations : une coalition de survivants fuyant une guerre civile sanglante. Leurs premières colonies sont devenues de vastes cités soutenues par des mondes miniers et agricoles.","On y trouve la Human Defence Force, mais aussi les Blessed Sisters, un ordre religieux et militaire dont les monastères parsèment l’Agrégat. Ovolith, monde si miné qu’il est plus tunnel que roche, se trouve ici."],
   src:"World Book GF p.9-10, p.19 et p.51."},
  {id:"orcs",name:"Orcs",fr:"Orques",color:"#4caf6a",h:9,
   body:["La Cascade de Radiance a anéanti leurs dirigeants, leur armée et la plupart de leurs mondes. Il ne reste que quelques planètes, d’anciens territoires frontaliers.","Certains veulent réunir les clans sous une seule bannière pour reprendre les systèmes abandonnés, d’autres espèrent retrouver leurs mondes perdus. Des bandes de maraudeurs frappent aussi loin de chez elles."],
@@ -1404,7 +1463,7 @@ var FACTIONS=[
  {id:"dao",name:"DAO Union",fr:"Union DAO",color:"#d6c36a",h:13,
   body:["Sortie de son monde natal sous la conduite d’un réseau d’intelligence artificielle, l’Union s’est étendue vers le secteur. L’IA remplaçait peu à peu les travailleurs avant d’être démantelée.","L’Union a ensuite accéléré son expansion, passé des accords avec les Elfes et les Orques pour s’installer sur leurs systèmes abandonnés, et trouvé le moyen de communiquer directement avec les Alien Hives."],
   src:"World Book GF p.9-10."},
- {id:"saurians",name:"Saurian Starhost",color:"#3fc2d6",h:10,
+ {id:"saurians",name:"Saurian Starhost",fr:"Ost Stellaire Saurien",color:"#3fc2d6",h:10,
   body:["Coalition ancienne de reptiliens humanoïdes dirigés par des Mages-Grenouilles géants, qui disent exister depuis avant le temps. Leur mission : accomplir une prophétie annonçant que la trame de la réalité se brisera et qu’ils devront la sauver. La plupart de leur espèce dort encore dans des pyramides cryogéniques.", "Un Mage-Grenouille réveillé par un afflux d’énergie psychique, face à une galaxie en guerre, a créé les premiers « Starhosts » (flottes) pour retrouver et réveiller les autres. Chaque Saurien a un destin fixé à la naissance, dans une société soudée et fataliste bâtie sur des récits qui mêlent prophétie et histoire.", "Beaucoup de pyramides ont été détruites, enfouies ou tombent en panne : certains doutent que la prophétie puisse encore s’accomplir. La Radiance échappe à leurs prédictions ; les Mages-Grenouilles la nomment « Xánilih », le Voile, et la redoutent comme une ruine possible du destin lui-même."],
   src:"<a href=\"https://onepagerules.com/factions/saurian-starhost\" target=\"_blank\" rel=\"noopener\">OPR · Saurian Starhost</a> (site officiel, reformulé)"},
  {id:"dynasty",name:"Eternal Dynasty",fr:"Dynastie Éternelle",color:"#f2784b",h:14,
@@ -1415,7 +1474,7 @@ var FACTIONS=[
   src:"World Book GF p.9-10."}
 ];
 var POIS=[
- {id:"ovolith",name:"Ovolith",color:"#f0c24b",pos:[742,628],
+ {id:"ovolith",name:"Ovolith",fr:"Ovolith",color:"#f0c24b",pos:[742,628],
   body:["Monde du Human Cluster tellement miné qu’il est devenu plus tunnel que roche."],
   src:"World Book GF p.51.",inv:"le livre cite Ovolith dans le Human Cluster mais ne le place pas sur la carte : sa position est inventée ici."}
 ];
@@ -1429,14 +1488,14 @@ var REGIONS=[
  {id:"norn",name:"Norn Tribes",body:["Tribus du grand nord, au pied des chaînes de montagnes glacées."],src:"Carte p.13-14 ; description du nord de Tyria p.20. Fiche à étoffer."},
  {id:"havocw",name:"Havoc Warriors",fr:"Guerriers du Ravage",body:["Adorateurs du Ravage venus des rudes Terres du Nord. Après la Guerres du Ravage, des guerriers survivants y ont continué à piller."],src:"World Book AoF p.29 (adorateurs du Ravage du Nord)."},
  {id:"halflings",name:"Halflings",fr:"Halflings",body:["Humains de petite taille (plus petits que les Nains), les Halflings misent sur l’ingéniosité, les animaux et des pactes avec des esprits et des golems plutôt que sur l’armement lourd. Paisibles fermiers de l’ouest, ils ont été chassés de leur patrie par des Géants de passage qui dévoraient bétail, récoltes et Halflings, puis ont fui par une Porte du Néant que les Géants ont ensuite détruite.", "Réfugiés dans des collines rocheuses et des tourbières du nord, ils ont survécu en chassant, pêchant et cultivant champignons et plantes rustiques. Les Guerres du Ravage en ont fait des guerriers aguerris, spécialistes des grands adversaires. Après la guerre, des vétérans sont repartis au sud traquer les Géants et ont rebâti l’ancienne Porte du Néant ; la plupart des Halflings sont pourtant restés au nord.", "Leur société repose sur des clans liés par le sang, rancuniers (« un Halfling n’oublie jamais »). Avoir tué un Géant est une marque de prestige. Le retour du Ravage par la Faille réveille d’anciennes dettes de sang : les clans fortifient leurs collines et multiplient les expéditions de chasse."],src:"<a href=\"https://www.onepagerules.com/factions/halflings\" target=\"_blank\" rel=\"noopener\">OPR · Halflings</a> (site officiel, reformulé)"},
- {id:"ogres",name:"Ogres",body:["Comme les Morts-vivants ossifiés, les Ogres viennent de terres au-delà de Tyria. Longtemps vus comme des étrangers, ils se sont forgé une place dans le continent chaotique."],src:"World Book AoF p.29."},
+ {id:"ogres",name:"Ogres",fr:"Ogres",body:["Comme les Morts-vivants ossifiés, les Ogres viennent de terres au-delà de Tyria. Longtemps vus comme des étrangers, ils se sont forgé une place dans le continent chaotique."],src:"World Book AoF p.29."},
  {id:"goblins",name:"Goblin Clans",fr:"Gobelins",body:["Petits et très répandus, les Gobelins vivent dans les recoins de Tyria dont les « grandes gens » ne veulent pas : forêts, grottes, plaines. Ils misent sur le nombre et la ruse et sont souvent traités en nuisibles. Trois grands clans se détachent : le Clan de l’Araignée (forêts), le Clan de la Chauve-souris (grottes et champignons) et le Clan du Loup (steppes, montures lupines).", "Animistes, ils vénèrent les esprits de la nature : raser une forêt pour bâtir un château est un sacrilège pour eux. Presque chaque groupe compte des Trolls, qu’ils protègent et nourrissent ; en échange, ces géants leur servent de force brute et de « serres ambulantes » pour les champignons et lichens de leurs potions. Ils croient que le monde est le dos d’un immense Troll, le Tout-Troll.", "Les Guerres du Ravage ont poussé les clans à s’unir : éclaireurs, embusqués et raiders, ils ont brièvement été traités presque en égaux par la Grande Alliance, avant que ce respect ne s’efface. Ils nomment la Faille la « Blessure » ; ses fissures leur ouvrent de nouvelles Portes du Néant et des passages discrets."],src:"<a href=\"https://www.onepagerules.com/factions/goblins\" target=\"_blank\" rel=\"noopener\">OPR · Goblins</a> (site officiel, reformulé)"},
  {id:"orcs",name:"Orcs",fr:"Orques",body:["Les Orques des steppes suivaient la Voie de l’Os (apprendre à combattre et vivre dans la nature). D’autres, séduits par les forgerons des peuples sédentaires, ont créé la Voie du Fer.","Pendant la Guerres du Ravage, ces derniers ont conquis les Dwarfholds et bâti l’Empire de Fer, régnant sur leurs sujets nains. La Faille a coupé les montagnes, détruit des forteresses orques et les Nains se sont soulevés. Les Orques des steppes ont fini par accueillir leurs frères revenus, mais la paix reste fragile."],src:"World Book AoF p.28."},
  {id:"havocd",name:"Havoc Dwarves",fr:"Nains du Ravage",body:["Des Nains qui ont embrassé les Dieux du Ravage. Lourdement armurés et lents, ils s’appuient sur des machines de guerre monstrueuses, des golems et des créatures nées de rituels sombres. Leurs ancêtres des Forteresses du Nord furent submergés par les adorateurs du Ravage, tandis que les Nains du sud, conquis par les Orques, ont subi leur joug pendant des générations.", "La Faille a détruit nombre de forteresses et tué des Orques dans des effondrements : les Nains se sont soulevés. Ceux du Nord y ont vu l’œuvre libératrice du Ravage, alors que leurs anciens alliés les avaient abandonnés, et sont devenus ses fervents adorateurs. Peu doués pour la magie, ils y suppléent par la magie du sang (des captifs servent de conduits) et par l’ingénierie.", "Leur société est dirigée par des mages-prêtres, dont le pouvoir dépend de la reconnaissance des dieux. Leur dévotion fanatique n’est guère payée de retour : les Dieux du Ravage s’intéressent peu à eux. Ils appellent les fissures de la Faille les « Marques des Dieux » et y jettent leurs ennemis."],src:"<a href=\"https://www.onepagerules.com/factions/havoc-dwarves\" target=\"_blank\" rel=\"noopener\">OPR · Havoc Dwarves</a> (site officiel, reformulé)"},
  {id:"ratmen",name:"Ratmen",fr:"Hommes-Rats",body:["Nés dans les égouts des cités humaines, rejetés comme des abominations, les Hommes-Rats se sont installés sur une terre dévastée par la Guerres du Ravage. Organisés en guildes, ils y ont prospéré avant que la Faille ne déchire plusieurs de leurs cités.","Quand les forces du Ravage approchaient, une déesse-rate est apparue dans le ciel et a terrassé l’armée ennemie. Les Rats ont renoncé à leurs querelles pour fonder un culte à son nom, qui imprègne désormais toute leur société."],src:"World Book AoF p.27."},
  {id:"woodelves",name:"Wood Elves",fr:"Elfes Sylvestres",body:["Les Elfes Sylvestres ont migré vers Bois-Cœur quand les tribus humaines empiétaient sur leurs terres, et y ont scellé un pacte avec les Hommes-Arbres. Face aux adorateurs du Ravage, ils ont accepté l’alliance des Hauts-Elfes, au prix de vastes pans de forêt cédés pour le bois.","La victoire leur a peu rapporté : leurs alliés ont gardé les terres déboisées et la forêt continue de rétrécir. Les Elfes canalisent l’esprit de Bois-Cœur et façonnent les arbres les plus anciens en cités vivantes."],src:"World Book AoF p.20 (Bois-Cœur) et p.27."},
  {id:"vampires",name:"Vampiric Undead",fr:"Morts-vivants vampires",body:["Venus des marges ouest de l’Empire, laissées sans défense pendant la Guerres du Ravage. Des nobles désespérés ont accepté l’aide d’un Grand Nécromancien et de ses mystérieux patrons, puis les ont trahis pour voler le secret de l’immortalité.","Le rituel les a transformés en premiers Vampires de Tyria. Sans chef, ils se disputent la domination des autres."],src:"World Book AoF p.28."},
- {id:"dwarfholds",name:"Dwarfholds",fr:"Forteresses naines",body:["Les montagnes des Nains, conquises par les Orques de la Voie du Fer puis reprises après le soulèvement qui a suivi l’ouverture de la Faille.","Les Nains se sont divisés en factions, chacune avec sa vision de ce qu’il faut faire de sa liberté retrouvée."],src:"World Book AoF p.28-29."},
+ {id:"dwarfholds",name:"Dwarfholds",fr:"Forteresses Naines",body:["Les montagnes des Nains, conquises par les Orques de la Voie du Fer puis reprises après le soulèvement qui a suivi l’ouverture de la Faille.","Les Nains se sont divisés en factions, chacune avec sa vision de ce qu’il faut faire de sa liberté retrouvée."],src:"World Book AoF p.28-29."},
  {id:"chivalrous",name:"Chivalrous Kingdoms",fr:"Royaumes Chevaleresques",body:["Royaumes féodaux des Vallées d’Or, entre les Bois-Cœur et les Forteresses naines, gouvernés par des chevaliers fiers de chasser les monstres. D’antiques dragons terrorisaient les premiers peuples jusqu’à ce qu’une déesse, la Chasseresse, rallie les hommes ; ses chevaliers ont abattu bien des monstres puis, à son départ, se sont disputé prestige et couronnes.", "La Chasseresse est revenue leur imposer un code de chevalerie, qui interdit notamment la magie et les armes à distance. Les chevaliers le suivent à la lettre, en cherchant toutes les failles juridiques, et respectent peu les paysans appauvris qu’ils commandent. Les trophées de monstres font une grande part de la richesse du pays.", "Soumis un temps par l’Empire humain, puis ravagés par les armées du Ravage, ils ont proclamé leur indépendance à la mort de l’Empereur. Pour eux, l’ouverture de la Faille est la « Colère » de la Chasseresse, punition pour avoir accepté la tutelle de l’Empire."],src:"<a href=\"https://www.onepagerules.com/factions/chivalrous-kingdoms\" target=\"_blank\" rel=\"noopener\">OPR · Chivalrous Kingdoms</a> (site officiel, reformulé)"},
  {id:"empire",name:"Human Empire",fr:"Empire Humain",body:["Quand les jumeaux héritiers du dernier Empereur ont détruit l’Orbe lors d’une querelle de succession, la puissance libérée a dévasté Tyria. La capitale, la famille impériale et une grande partie de la classe dirigeante ont disparu presque instantanément.","Des Guildes et marchands ont maintenu l’ordre ; certaines cités sont devenues des Cités Libres, d’autres sont passées sous l’influence de la Guilde des Magiciens. Ensemble, elles forment un nouveau sénat qui élit un Intendant pour gouverner jusqu’à la restauration de l’Orbe."],src:"World Book AoF p.26."},
  {id:"highelves",name:"High Elves",fr:"Hauts-Elfes",body:["Alliés des Elfes Sylvestres contre le Ravage, ils ont gardé les terres déboisées de la forêt et certains cherchent à avancer encore. Explorateurs et marchands, ils ont cartographié des terres bien au-delà de Tyria."],src:"World Book AoF p.21 et p.27."},
@@ -1445,13 +1504,13 @@ var REGIONS=[
  {id:"vinci",name:"Duchies of Vinci",fr:"Duchés de Vinci",body:["Autrefois parmi les plus pauvres de Tyria, des villages de marécages, les Vinci ont vu leurs terres secouées par des séismes à l’ouverture de la Faille. Des pierres lumineuses sont alors remontées des marais : les Pierres d’Esprit (Mindstones), qui rendent plus intelligent celui qui les porte.", "Grâce à elles, les Vinci ont asséché les marais, bâti de grandes villes, fondé des universités et inventé les Automa, des automates qui travaillent et combattent. Entourés de voisins jaloux, ils ont repoussé les attaques puis se sont retranchés derrière leurs murs, en expulsant diplomates et érudits étrangers.", "Les Duchés forment une mosaïque rivale ; les universités détiennent le vrai pouvoir et se livrent une guerre secrète d’espionnage. Les pierres, en quantité finie, sont jalousement gardées, et une partie des élites réclame d’étendre le territoire."],src:"<a href=\"https://www.onepagerules.com/factions/duchies-of-vinci\" target=\"_blank\" rel=\"noopener\">OPR · Duchies of Vinci</a> (site officiel, reformulé)"},
  {id:"deepsea",name:"Deep-Sea Elves",fr:"Elfes des Profondeurs",body:["Elfes adaptés par la magie à la vie sous la mer, qui domptent les créatures des abysses. Chassés des plaines par l’expansion humaine, certains ont gagné une grande île à l’est, où ils ont trouvé des ruines et des reliques d’anciennes civilisations ; quelques-uns y sont devenus de puissants mages.", "Les mages-rois ont fini par régner en tyrans, en se transformant à l’image de leurs bêtes marines. Face à la révolte, ils ont préféré détruire leur île plutôt que céder le pouvoir : ils ont libéré les monstres et fui dans les profondeurs, en perdant une grande part de leur savoir.", "Ils reconstruisent depuis dans des cavernes sous l’océan, sous l’autorité de mages obsédés par la connaissance, et lancent des raids côtiers pour retrouver des reliques. Ils nomment « Maelstrom » le bouleversement de la Faille dans les océans, et explorent ses fissures profondes."],src:"<a href=\"https://www.onepagerules.com/factions/deep-sea-elves\" target=\"_blank\" rel=\"noopener\">OPR · Deep-Sea Elves</a> (site officiel, reformulé)"},
  {id:"volcanic",name:"Volcanic Dwarves",fr:"Nains Volcaniques",body:["Des Nains qui ont pleinement embrassé la magie du feu. Ils rejettent les lourdes armures et s’appuient sur la force de leurs dieux et sur des créatures volcaniques. Soumis par les Orques pendant des générations, ils ne sont pas rentrés dans leurs forteresses après la chute des Orques : la honte était trop profonde.", "Mus par la soif de vengeance, ils ont traqué les Orques jusqu’aux Montagnes des Drakes, au sud de Tyria, où des dieux volcaniques guerriers leur ont appris à canaliser la magie par des tatouages runiques et des scarifications. Ils y vivent en monastères sur les pentes de volcans, domptent des Drakes et pratiquent une transe de combat.", "Leur « Pèlerinage » est une quête de vengeance rituelle : une fois lancé, seule la mort arrête un pèlerin. Ils appellent la Faille la « Tombe des Empires »."],src:"<a href=\"https://www.onepagerules.com/factions/volcanic-dwarves\" target=\"_blank\" rel=\"noopener\">OPR · Volcanic Dwarves</a> (site officiel, reformulé)"},
- {id:"nomads",name:"Nomads",fr:"Nomades",body:["Nom visible sur la carte du World Book AoF, sans faction ni description correspondante sur le site officiel OPR. Dans le livre, le mot « Nomades » désigne des tribus du plan Nexus, sans rapport avec cette région. Fiche laissée sans texte inventé."],src:"—",inv:"aucune source trouvée pour cette région ; à compléter si tu en as une."},
+ {id:"nomads",name:"Nomads",body:["Nom visible sur la carte du World Book AoF, sans faction ni description correspondante sur le site officiel OPR. Dans le livre, le mot « Nomades » désigne des tribus du plan Nexus, sans rapport avec cette région. Fiche laissée sans texte inventé."],src:"—",inv:"aucune source trouvée pour cette région ; à compléter si tu en as une."},
  {id:"beastmen",name:"Beastmen Homelands",fr:"Hommes-Bêtes",body:["Terres sacrées des Hommes-Bêtes, la Savane Sauvage regorgeait de vie autour de l’Arbre Sacré et de la Cité Sainte, lieu de pèlerinage devenu ville. La Faille l’a fracturée : l’Arbre et une grande partie de la cité ont été engloutis.","Aujourd’hui c’est un cimetière de civilisation. Quelques tribus gardent les ruines, d’autres vivent en charognards ou pillards."],src:"World Book AoF p.21."},
  {id:"mummies",name:"Mummy Queendoms",fr:"Morts-vivants momifiés",body:["Anciens royaumes humains du désert, qui adoraient les Dieux du Désert. Quand les Dieux du Ravage ont tué le dieu gardien de la porte des Enfers, son sang a empoisonné le fleuve sacré : les âmes ne peuvent plus passer dans l’au-delà et restent prisonnières de leur corps.", "Les prêtres ont reçu des Gemmes d’Âme qui lient l’âme au squelette ; si la gemme est détruite, c’est un tourment sans fin. Le royaume s’est déchiré en petits royaumes jusqu’à l’arrivée d’une puissante sorcière du nord, héritière autoproclamée d’un grand empire, qui leur promet la « vraie mort » : ils en ont fait leur Reine.", "Leurs cités sont cachées au cœur du désert par des sortilèges. La Reine regarde désormais vers le nord et l’ancien Empire, dont elle revendique l’héritage et le savoir des mages."],src:"<a href=\"https://www.onepagerules.com/factions/mummified-undead\" target=\"_blank\" rel=\"noopener\">OPR · Mummified Undead</a> (site officiel, reformulé)",inv:"le nom « Mummy Queendoms » de la carte est rapproché de la faction « Mummified Undead » ; la correspondance est évidente mais le nom exact ne figure pas dans le texte du site."},
  {id:"darkelves",name:"Dark Elf Isles",fr:"Îles Sombres",body:["Autrefois connues des seuls marins ivres, elles ont été explorées par les Hauts-Elfes qui y ont trouvé des épices, puis des Portes du Néant instables. Les colons ont rencontré les Elfes-Serpents ; les Hauts-Elfes ont envoyé des flottes piller les colons.","Les Elfes des îles ont vaincu ces armadas et proclamé leur indépendance : ce sont les Elfes Noirs. Aujourd’hui, repaires de pirates et ports épars, dangereux pour les imprudents."],src:"World Book AoF p.21."}
 ];
 var TPOIS=[
- {id:"drimhald",name:"Drimhald",body:["Citadelle naine parmi les plus riches du sud, bâtie sur de riches filons. Elle a été l’une des premières attaquée par les Orques ; la Faille l’a ensuite en grande partie détruite.","Sa richesse a disparu, engloutie ou emportée par les Orques en fuite. Des Nains y creusent encore, malgré les incursions démoniaques venues de la Faille et les grottes gobelines."],src:"World Book AoF p.20.",inv:"le livre ne situe pas Drimhald sur la carte : l’emplacement est estimé ici, dans les montagnes des Dwarfholds."}
+ {id:"drimhald",name:"Drimhald",fr:"Drimhald",body:["Citadelle naine parmi les plus riches du sud, bâtie sur de riches filons. Elle a été l’une des premières attaquée par les Orques ; la Faille l’a ensuite en grande partie détruite.","Sa richesse a disparu, engloutie ou emportée par les Orques en fuite. Des Nains y creusent encore, malgré les incursions démoniaques venues de la Faille et les grottes gobelines."],src:"World Book AoF p.20.",inv:"le livre ne situe pas Drimhald sur la carte : l’emplacement est estimé ici, dans les montagnes des Dwarfholds."}
 ];
 
 
@@ -1616,9 +1675,9 @@ var sirius=(function(){
       hit.position.set(zc[0],8,zc[1]);hit.userData.id=f.id;sector.add(hit);meshes.push(hit);it.mesh=hit;
       it.cen=new THREE.Vector3(zc[0],0,zc[1]);it.labelAnchor=new THREE.Vector3(zc[0],50,zc[1]);it.n=1800;
     }
-    var el=document.createElement("div");el.className="lbl";el.textContent=f.name;el.style.setProperty("--c",f.color);
+    var el=document.createElement("div");el.className="lbl";el.innerHTML=NM_HTML;setNm(el,f);el.style.setProperty("--c",f.color);
     el.addEventListener("click",function(){select(f.id,true)});labelsEl.appendChild(el);
-    labels.push({el:el,anchor:it.labelAnchor,id:f.id});
+    labels.push({el:el,anchor:it.labelAnchor,id:f.id,o:f});
     items.push(it);
   });
   POIS.forEach(function(p){
@@ -1629,9 +1688,9 @@ var sirius=(function(){
     sector.add(new THREE.Points(g,new THREE.PointsMaterial({size:9,sizeAttenuation:false,color:0xff9d4d,map:dotTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
     var l=new THREE.BufferGeometry();l.setAttribute("position",new THREE.BufferAttribute(new Float32Array([w[0],yy,w[1],w[0],0.02,w[1]]),3));
     sector.add(new THREE.LineSegments(l,new THREE.LineBasicMaterial({color:0xff9d4d,transparent:true,opacity:.6})));
-    var el=document.createElement("div");el.className="lbl poi";el.textContent=p.name;
-    el.addEventListener("click",function(){showPanel(panel,{name:p.name,sub:"Lieu cité dans le livre",color:"#ff9d4d",body:p.body,src:p.src,inv:p.inv});selected=null;refreshList()});
-    labelsEl.appendChild(el);labels.push({el:el,anchor:a,id:"poi:"+p.id,poi:true});
+    var el=document.createElement("div");el.className="lbl poi";el.innerHTML=NM_HTML;setNm(el,p);
+    el.addEventListener("click",function(){var pn=panelNames(p,"Lieu cité dans le livre");showPanel(panel,{name:pn.name,sub:pn.sub,color:"#ff9d4d",body:p.body,src:p.src,inv:p.inv});selected=null;refreshList()});
+    labelsEl.appendChild(el);labels.push({el:el,anchor:a,id:"poi:"+p.id,poi:true,o:p});
   });
 
   var wormGroup=new THREE.Group();sector.add(wormGroup);var arcs=[], pulsePts;
@@ -1650,7 +1709,7 @@ var sirius=(function(){
   var listEl=$("#list-sirius"), selected=null, hovered=null;
   function refreshList(){listEl.querySelectorAll(".item").forEach(function(b){b.classList.toggle("on",b.dataset.id===selected)})}
   FACTIONS.forEach(function(f){var b=document.createElement("button");b.className="item";b.dataset.id=f.id;
-    b.innerHTML='<span class="dot" style="color:'+f.color+';background:'+f.color+'"></span><span>'+f.name+'</span>';
+    b.innerHTML='<span class="dot" style="color:'+f.color+';background:'+f.color+'"></span><span class="nm">'+NM_HTML+'</span>';b._o=f;setNm(b,f);
     b.addEventListener("click",function(){select(f.id,true);$("#side-sirius").classList.remove("open")});listEl.appendChild(b)});
 
   var opt={vol:true,stars:true,drop:true,worm:true,lbl:true,under:true};
@@ -1671,7 +1730,7 @@ var sirius=(function(){
       ? "la colonne en spirale (46 unités de haut) n’a aucune base dans le livre : c’est une mise en scène de la Zone."
       : "contour extrait de l’image de la carte p.13 puis lissé · forme du volume inventée, au-dessus (max. "+f.h+") comme en dessous de la carte (max. "+Math.round(it.Hb)+"), valeurs arbitraires · "+it.n+" systèmes tirés au hasard à l’intérieur (existence, position et profondeur inventées).";
     if(it.blob&&it.blob.info.length>1)inv+=" · territoire en chapelet : "+it.blob.info.length+" zones reliées entre elles (liens tracés par moi) ";if(f.id==="jackals")inv+=" · seul le point d’origine (le petit carré relié à l’étiquette) est sur la carte : les anneaux d’expansion, les avant-postes et leurs liaisons sont inventés ";
-    showPanel(panel,{name:f.name,color:f.color,sub:f.fr?("VF : "+f.fr):"Nom VF à confirmer",body:f.body,src:f.src,inv:inv});
+    var pn=panelNames(f);showPanel(panel,{name:pn.name,color:f.color,sub:pn.sub,body:f.body,src:f.src,inv:inv});
     if(fly){
       var rad=3,dist;
       if(it.blob){var apx=0;SI_RINGS[f.id].forEach(function(r){apx+=ringArea(r)});rad=Math.sqrt(apx/(MAPW*MAPH)*WORLD_W*WORLD_H/Math.PI)}
@@ -1725,6 +1784,7 @@ var sirius=(function(){
     renderer.render(scene,camera);
   }
   function resize(){var w=gl.clientWidth,h=gl.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);renderer.domElement.style.width="100%";renderer.domElement.style.height="100%";camera.aspect=w/h;camera.updateProjectionMatrix()}
+  NAME_CBS.push(function(){labels.forEach(function(L){setNm(L.el,L.o)});listEl.querySelectorAll(".item").forEach(function(b){setNm(b,b._o)});if(selected)select(selected,false)});
   new ResizeObserver(resize).observe(gl);resize();frame();
   return {resize:resize,select:select};
 })();
@@ -1761,13 +1821,13 @@ var tyria=(function(){
   all.forEach(function(o){
     if(o.poi){
       var e=document.createElement("div");e.className="hs poi";e.dataset.id=o.r.id;e.style.left=(DRIM[0]*100)+"%";e.style.top=(DRIM[1]*100)+"%";
-      e.addEventListener("pointerenter",function(){tip.textContent=o.r.name;tip.classList.remove("hidden")});
+      e.addEventListener("pointerenter",function(){tip.textContent=tipName(o.r);tip.classList.remove("hidden")});
       e.addEventListener("pointermove",function(ev){var b=vp.getBoundingClientRect();tip.style.left=(ev.clientX-b.left+14)+"px";tip.style.top=(ev.clientY-b.top+14)+"px"});
       e.addEventListener("pointerleave",function(){tip.classList.add("hidden")});
       stage.appendChild(e);o.el=e;return}
     var p=document.createElementNS(NS,"path");p.setAttribute("class","rp");p.dataset.id=o.r.id;
     var d="";o.rings.forEach(function(r){d+="M"+r.map(function(q){return q[0]+" "+q[1]}).join("L")+"Z"});p.setAttribute("d",d);
-    p.addEventListener("pointerenter",function(){tip.textContent=o.r.name;tip.classList.remove("hidden")});
+    p.addEventListener("pointerenter",function(){tip.textContent=tipName(o.r);tip.classList.remove("hidden")});
     p.addEventListener("pointermove",function(ev){var b=vp.getBoundingClientRect();tip.style.left=(ev.clientX-b.left+14)+"px";tip.style.top=(ev.clientY-b.top+14)+"px"});
     p.addEventListener("pointerleave",function(){tip.classList.add("hidden")});
     svg.appendChild(p);o.el=p;
@@ -1778,7 +1838,7 @@ var tyria=(function(){
     selected=id;var o=find(id);if(!o)return;
     all.forEach(function(x){x.el.classList.toggle("sel",x.r.id===id)});
     listEl.querySelectorAll(".item").forEach(function(b){b.classList.toggle("on",b.dataset.id===id)});
-    showPanel(panel,{name:o.r.name,sub:o.r.fr?("VF : "+o.r.fr):(o.poi?"Lieu majeur":""),body:o.r.body,src:o.r.src,
+    var pn=panelNames(o.r,o.poi?"Lieu majeur":"");showPanel(panel,{name:pn.name,sub:pn.sub,body:o.r.body,extra:detailBlock(o.r.id),src:o.r.src,
       inv:o.r.inv||(mode==="3d"?"contour extrait des couleurs de la carte (lissé) ; relief estimé, hauteurs inventées.":"contour extrait des couleurs de la carte (lissé, approximatif sur les mers, déserts et petits territoires).")});
     if(mode==="2d"){
       if(center){var vw=vp.clientWidth,vh=vp.clientHeight,ns=Math.max(S.s,fit*1.8),cx=vw>760?(vw-392)/2:vw/2;S.s=ns;S.tx=cx-o.anchor[0]*TW*ns;S.ty=vh/2-o.anchor[1]*TH*ns;clamp();stage.style.transition="transform .5s ease";apply();setTimeout(function(){stage.style.transition=""},520)}
@@ -1788,7 +1848,7 @@ var tyria=(function(){
     all.slice().sort(function(a,b){return a.r.name.localeCompare(b.r.name)}).forEach(function(o){
       var hay=(o.r.name+" "+(o.r.fr||"")).toLowerCase();if(q&&hay.indexOf(q)<0)return;
       var b=document.createElement("button");b.className="item"+(selected===o.r.id?" on":"");b.dataset.id=o.r.id;
-      b.innerHTML='<span class="dot" style="color:'+(o.poi?"#ff9d4d":"#e7c26a")+';background:'+(o.poi?"#ff9d4d":"#e7c26a")+'"></span><span>'+o.r.name+'</span>'+(o.poi?"<small>lieu</small>":"");
+      b.innerHTML='<span class="dot" style="color:'+(o.poi?"#ff9d4d":"#e7c26a")+';background:'+(o.poi?"#ff9d4d":"#e7c26a")+'"></span><span class="nm">'+NM_HTML+'</span>'+(o.poi?"<small>lieu</small>":"");b._o=o.r;setNm(b,o.r);
       b.addEventListener("click",function(){select(o.r.id,true);$("#side-tyria").classList.remove("open")});listEl.appendChild(b)})}
   buildList("");$("#t-search").addEventListener("input",function(e){buildList(e.target.value)});
   $("#t-hs").addEventListener("change",function(e){vp.classList.toggle("show-hs",e.target.checked);if(T3)T3.setOutlines(e.target.checked)});
@@ -1921,9 +1981,9 @@ var tyria=(function(){
       // repère de Drimhald
       var dx=(DRIM[0]-0.5)*WW,dz=(DRIM[1]-0.5)*WH,dy=yOf(heightT(DRIM[0],DRIM[1]));
       var cone=new THREE.Mesh(new THREE.ConeGeometry(0.8,2.6,8),new THREE.MeshBasicMaterial({color:0xff9d4d,fog:false}));cone.position.set(dx,dy+1.6,dz);cone.rotation.x=Math.PI;terrain.userData.cone=cone;scene.add(cone);
-      labels=all.map(function(o){var el=document.createElement("div");el.className="lbl"+(o.poi?" poi":"");el.textContent=o.r.name;el.style.setProperty("--c",o.poi?"#ff9d4d":"#e7c26a");
+      labels=all.map(function(o){var el=document.createElement("div");el.className="lbl"+(o.poi?" poi":"");el.innerHTML=NM_HTML;setNm(el,o.r);el.style.setProperty("--c",o.poi?"#ff9d4d":"#e7c26a");
         el.addEventListener("click",function(){select(o.r.id,true)});labEl.appendChild(el);
-        var u=o.anchor[0],v=o.anchor[1];return {el:el,id:o.r.id,poi:o.poi,x:(u-0.5)*WW,z:(v-0.5)*WH,u:u,v:v}});
+        var u=o.anchor[0],v=o.anchor[1];return {el:el,id:o.r.id,poi:o.poi,o:o.r,x:(u-0.5)*WW,z:(v-0.5)*WH,u:u,v:v}});
       paint();ready=true;shadowFrames=4;
     }
     var labels=[],ready=false,showLabels=false;
@@ -1947,7 +2007,7 @@ var tyria=(function(){
       if(e.buttons)return;var now=performance.now();if(now-lastMove<40)return;lastMove=now;
       var g=pickGround(e),id=g?regionAt(g.u,g.v):null;
       if(id!==hov3){hov3=id;paint();renderer.domElement.style.cursor=id?"pointer":"grab"}
-      if(id){var o=find(id);tip.textContent=o.r.name;tip.classList.remove("hidden");var b=glEl.getBoundingClientRect();tip.style.left=(e.clientX-b.left+14)+"px";tip.style.top=(e.clientY-b.top+14)+"px"}else tip.classList.add("hidden")});
+      if(id){var o=find(id);tip.textContent=tipName(o.r);tip.classList.remove("hidden");var b=glEl.getBoundingClientRect();tip.style.left=(e.clientX-b.left+14)+"px";tip.style.top=(e.clientY-b.top+14)+"px"}else tip.classList.add("hidden")});
     renderer.domElement.addEventListener("pointerleave",function(){if(hov3){hov3=null;paint()}tip.classList.add("hidden")});
 
     /* ---- caméra : vols vers une région et vues prédéfinies ---- */
@@ -2003,7 +2063,8 @@ var tyria=(function(){
       resize:resize,
       setSelected:function(id,fly){sel3=id;paint();if(id&&fly){var o=find(id);var x=(o.anchor[0]-0.5)*WW,z=(o.anchor[1]-0.5)*WH;flyTo(x,z,o.poi?40:68)}},
       setOutlines:function(v){outlines=v;paint()},
-      repaint:paint
+      repaint:paint,
+      refreshNames:function(){labels.forEach(function(L){setNm(L.el,L.o)})}
     };
   }
 
@@ -2023,6 +2084,7 @@ var tyria=(function(){
   $("#m-2d").addEventListener("click",function(){setMode("2d")});
   $("#m-3d").addEventListener("click",function(){setMode("3d")});
   setMode("2d");
+  NAME_CBS.push(function(){buildList($("#t-search").value);if(T3)T3.refreshNames();if(selected)select(selected,false)});
   return {onShow:function(){if(mode==="3d"&&T3)T3.resize();else if(!inited)fitView()}};
 })();
 
