@@ -131,7 +131,6 @@ input[type=search]{width:100%;background:var(--panel2);border:1px solid var(--li
   <h1>CARTES EXPLORABLES</h1>
   <button class="tab on" data-v="sirius">Secteur Sirius · pseudo-3D</button>
   <button class="tab" data-v="tyria">Tyria · 2D / relief 3D</button>
-  <button class="tab" id="toggleMapBg" aria-pressed="true">Masquer le fond de carte</button>
   <span class="spacer"></span>
   <div class="seg seg-names" id="nameSeg" title="Langue des noms affichés"><button data-m="both" class="on">VO + VF</button><button data-m="vo">VO</button><button data-m="vf">VF</button></div>
   <button class="tab" id="aboutBtn" title="À propos de ce projet de fan">À propos</button>
@@ -1392,26 +1391,8 @@ function inPoly(x,y,p){var c=false;for(var i=0,j=p.length-1;i<p.length;j=i++){va
 /* ---------- noms VO / VF ---------- */
 var NAMEMODE="both", NAME_CBS=[], NM_HTML='<span class="n1"></span><span class="n2"></span>';
 try{var _nm=sessionStorage.getItem("nameMode");if(_nm==="vo"||_nm==="vf"||_nm==="both")NAMEMODE=_nm}catch(e){}
-/* ---------- langue de l’interface : VO = anglais, VF = français ---------- */
-var UILANG=NAMEMODE==="vf"?"fr":"en";
-var UI_EN={
-"CARTES EXPLORABLES":"EXPLORABLE MAPS","Secteur Sirius · pseudo-3D":"Sirius Sector · pseudo-3D","Tyria · 2D / relief 3D":"Tyria · 2D / 3D terrain","À propos":"About","À propos de ce projet de fan":"About this fan project","Liste":"List","Langue des noms affichés":"Displayed name language","Masquer le fond de carte":"Hide map background","Afficher le fond de carte":"Show map background",
-"Affichage":"Display","Volumes des territoires":"Territory volumes","Systèmes":"Systems","(inventés)":"(fictional)","(inventé)":"(fictional)","Repères verticaux":"Vertical markers","Relief sous la carte":"Terrain beneath map","Étiquettes":"Labels","Rotation automatique":"Auto-rotate","Relief (exagération verticale)":"Terrain (vertical exaggeration)","Transparence de la carte":"Map transparency","Territoires":"Territories","Glisser : orbiter (même sous la carte) · Clic droit / Maj : déplacer · Molette : zoom · Clic : fiche":"Drag: orbit (including beneath the map) · Right-click / Shift: pan · Scroll: zoom · Click: details","Lecture de la carte.":"Reading the map.","Fond = carte du World Book GF (p.13). Les contours des territoires sont extraits de cette image (lissés).":"Background: GF World Book map (p. 13). Territory outlines are extracted from this image and smoothed.","Orange = interprétation":"Orange = interpretation"," : formes des volumes (au-dessus comme en dessous de la carte), épaisseurs, systèmes, wormholes et colonne de la Zone ne viennent pas du livre.":": volume shapes (above and beneath the map), thickness, systems, wormholes, and the Zone column are not from the book.","Fermer":"Close",
-"Carte 2D":"2D Map","Relief 3D":"3D Terrain","Chercher une région…":"Search regions…","Contours des régions":"Region outlines","Contours des régions sur le relief":"Region outlines on terrain","Soleil":"Sun","Direction":"Direction","Hauteur":"Elevation","Ombres portées":"Cast shadows","Mer animée":"Animated sea","Brume atmosphérique":"Atmospheric haze","Noms des régions":"Region names","Nord en haut":"North up","Remettre le nord en haut":"Reset north up","Vue du dessus":"Top-down view","Vue oblique":"Oblique view","Zoom avant":"Zoom in","Zoom arrière":"Zoom out","Recentrer":"Recenter","Ajuster à la fenêtre":"Fit to view","Ajuster":"Fit","Glisser : orbiter · Clic droit / Maj : déplacer · Molette : zoom · Clic : fiche":"Drag: orbit · Right-click / Shift: pan · Scroll: zoom · Click: details",
-"lieu":"location","VF non attestée dans la traduction":"French name unavailable","VF non attestée":"French name unavailable","VO :":"Original name:","VF :":"French:","Projet de fan, non officiel":"Unofficial fan project","Cette application est un ":"This app is a ","projet de fan":"fan project","gratuit et non commercial":"free and non-commercial","Elle n’est ":"It is ","ni créée, ni approuvée, ni parrainée par One Page Rules":"not created, approved, or sponsored by One Page Rules","Ce qui est en orange est une interprétation de fan":"Orange elements are fan interpretations","Site officiel One Page Rules ↗":"Official One Page Rules website ↗","J’ai compris":"Got it"
-};
-function localizeText(s){var map=UI_EN;if(UILANG!=="en"){map={};Object.keys(UI_EN).forEach(function(fr){map[UI_EN[fr]]=fr})}Object.keys(map).sort(function(a,b){return b.length-a.length}).forEach(function(from){s=s.split(from).join(map[from])});return s}
-function applyUiLanguage(){
-  document.documentElement.lang=UILANG;
-  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement&&n.parentElement.closest("script,style")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),node;
-  while(node=walker.nextNode()){var v=localizeText(node.nodeValue);if(v!==node.nodeValue)node.nodeValue=v}
-  document.querySelectorAll("[title],[aria-label],[placeholder]").forEach(function(el){["title","aria-label","placeholder"].forEach(function(a){if(el.hasAttribute(a)){var v=localizeText(el.getAttribute(a));if(v!==el.getAttribute(a))el.setAttribute(a,v)}})});
-  document.querySelectorAll("#nameSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.m===NAMEMODE)})
-}
-new MutationObserver(function(){applyUiLanguage()}).observe(document.body,{childList:true,subtree:true,characterData:true});
-applyUiLanguage();
 function _same(a,b){return !!a&&!!b&&a.toLowerCase()===b.toLowerCase()}
- function nameInfo(o){var vo=o.name,fr=o.fr||"";
+function nameInfo(o){var vo=o.name,fr=o.fr||"";
   if(NAMEMODE==="vo")return {n1:vo,n2:""};
   if(NAMEMODE==="vf")return {n1:fr||vo,n2:fr?"":"VF non attestée"};
   return {n1:vo,n2:(fr&&!_same(fr,vo))?fr:""}}
@@ -1423,16 +1404,13 @@ function panelNames(o,extra){var vo=o.name,fr=o.fr||"",name,sub;
   else{name=vo;sub=fr?(_same(fr,vo)?"":"VF : "+fr):"VF non attestée dans la traduction"}
   if(extra)sub=sub?sub+" · "+extra:extra;
   return {name:name,sub:sub}}
- function setNameMode(m){NAMEMODE=m;UILANG=m==="vf"?"fr":"en";try{sessionStorage.setItem("nameMode",m)}catch(e){}
-   NAME_CBS.forEach(function(f){f()});applyUiLanguage()}
+function setNameMode(m){NAMEMODE=m;try{sessionStorage.setItem("nameMode",m)}catch(e){}
+  document.querySelectorAll("#nameSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.m===m)});
+  NAME_CBS.forEach(function(f){f()})}
 document.querySelectorAll("#nameSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.m===NAMEMODE);b.addEventListener("click",function(){setNameMode(b.dataset.m)})});
 
 /* ---------- onglets ---------- */
 var activeView="sirius";
-var mapBgVisible=true;
-function updateMapBgButton(){var b=$("#toggleMapBg");b.textContent=mapBgVisible?"Masquer le fond de carte":"Afficher le fond de carte";b.setAttribute("aria-pressed",mapBgVisible?"true":"false");applyUiLanguage()}
-$("#toggleMapBg").addEventListener("click",function(){mapBgVisible=!mapBgVisible;sirius.setMapBg(mapBgVisible);tyria.setMapBg(mapBgVisible);updateMapBgButton()});
-updateMapBgButton();
 document.querySelectorAll(".tab[data-v]").forEach(function(b){
   b.addEventListener("click",function(){
     activeView=b.dataset.v;
@@ -1568,7 +1546,7 @@ var sirius=(function(){
   var mp=null,mapMat=null,mapOp=0.8;
   (function(){var img=new Image();img.onload=function(){var tex=new THREE.Texture(img);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.needsUpdate=true;
       mapMat=new THREE.MeshBasicMaterial({map:tex,color:0xd8d8d8,transparent:true,opacity:mapOp,side:THREE.DoubleSide,depthWrite:false});
-       mp=new THREE.Mesh(new THREE.PlaneGeometry(WORLD_W,WORLD_H),mapMat);mp.renderOrder=1;mp.visible=mapBgVisible;
+      mp=new THREE.Mesh(new THREE.PlaneGeometry(WORLD_W,WORLD_H),mapMat);mp.renderOrder=1;
       mp.rotation.x=-Math.PI/2;scene.add(mp);
       var b=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(WORLD_W,WORLD_H)),new THREE.LineBasicMaterial({color:0x35507a}));b.rotation.x=-Math.PI/2;scene.add(b)};
     img.src=SIRIUS_IMG})();
@@ -1808,7 +1786,7 @@ var sirius=(function(){
   function resize(){var w=gl.clientWidth,h=gl.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);renderer.domElement.style.width="100%";renderer.domElement.style.height="100%";camera.aspect=w/h;camera.updateProjectionMatrix()}
   NAME_CBS.push(function(){labels.forEach(function(L){setNm(L.el,L.o)});listEl.querySelectorAll(".item").forEach(function(b){setNm(b,b._o)});if(selected)select(selected,false)});
   new ResizeObserver(resize).observe(gl);resize();frame();
-  return {resize:resize,select:select,setMapBg:function(v){if(mp)mp.visible=v}};
+  return {resize:resize,select:select};
 })();
 
 /* =====================================================================
@@ -1937,12 +1915,12 @@ var tyria=(function(){
       var a=hm[y0*hw+x0],b=hm[y0*hw+x1],c=hm[y1*hw+x0],d=hm[y1*hw+x1];return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy}
     function yOf(t){return t*ZS+1.6*Math.min(1,Math.max(0,t/0.12))}
     function paint(){
-       if(!ctx)return;var W=cv.width,H=cv.height;ctx.globalCompositeOperation="source-over";ctx.clearRect(0,0,W,H);if(mapBgVisible)ctx.drawImage(imgEl,0,0,W,H);
+      if(!ctx)return;var W=cv.width,H=cv.height;ctx.globalCompositeOperation="source-over";ctx.clearRect(0,0,W,H);ctx.drawImage(imgEl,0,0,W,H);
       if(aoCv){ctx.globalCompositeOperation="multiply";ctx.drawImage(aoCv,0,0,W,H);ctx.globalCompositeOperation="source-over"}
       function path(o){ctx.beginPath();o.rings.forEach(function(r){r.forEach(function(p,i){if(i)ctx.lineTo(p[0]*W,p[1]*H);else ctx.moveTo(p[0]*W,p[1]*H)});ctx.closePath()})}
       var k=W/2048;
       if(outlines){ctx.lineWidth=2*k;ctx.strokeStyle="rgba(255,255,255,.35)";ctx.setLineDash([10*k,8*k]);all.forEach(function(o){if(o.poi)return;path(o);ctx.stroke()});ctx.setLineDash([])}
-       if(sel3){var o=find(sel3);if(o&&!o.poi){ctx.fillStyle="rgba(0,0,0,.32)";ctx.fillRect(0,0,W,H);ctx.save();path(o);ctx.clip();if(mapBgVisible)ctx.drawImage(imgEl,0,0,W,H);if(aoCv){ctx.globalCompositeOperation="multiply";ctx.drawImage(aoCv,0,0,W,H)}ctx.restore();path(o);ctx.fillStyle="rgba(255,214,102,.20)";ctx.fill();ctx.lineWidth=5*k;ctx.strokeStyle="rgba(255,226,140,.98)";ctx.stroke()}}
+      if(sel3){var o=find(sel3);if(o&&!o.poi){ctx.fillStyle="rgba(0,0,0,.32)";ctx.fillRect(0,0,W,H);ctx.save();path(o);ctx.clip();ctx.drawImage(imgEl,0,0,W,H);if(aoCv){ctx.globalCompositeOperation="multiply";ctx.drawImage(aoCv,0,0,W,H)}ctx.restore();path(o);ctx.fillStyle="rgba(255,214,102,.20)";ctx.fill();ctx.lineWidth=5*k;ctx.strokeStyle="rgba(255,226,140,.98)";ctx.stroke()}}
       if(hov3&&hov3!==sel3){var h=find(hov3);if(h&&!h.poi){path(h);ctx.fillStyle="rgba(255,255,255,.16)";ctx.fill();ctx.lineWidth=3*k;ctx.strokeStyle="rgba(255,255,255,.85)";ctx.stroke()}}
       tex.needsUpdate=true;
     }
@@ -2086,8 +2064,7 @@ var tyria=(function(){
       setSelected:function(id,fly){sel3=id;paint();if(id&&fly){var o=find(id);var x=(o.anchor[0]-0.5)*WW,z=(o.anchor[1]-0.5)*WH;flyTo(x,z,o.poi?40:68)}},
       setOutlines:function(v){outlines=v;paint()},
       repaint:paint,
-       refreshNames:function(){labels.forEach(function(L){setNm(L.el,L.o)})},
-       setMapBg:function(v){imgEl.style.visibility=v?"visible":"hidden";paint()}
+      refreshNames:function(){labels.forEach(function(L){setNm(L.el,L.o)})}
     };
   }
 
@@ -2108,7 +2085,7 @@ var tyria=(function(){
   $("#m-3d").addEventListener("click",function(){setMode("3d")});
   setMode("2d");
   NAME_CBS.push(function(){buildList($("#t-search").value);if(T3)T3.refreshNames();if(selected)select(selected,false)});
-  return {onShow:function(){if(mode==="3d"&&T3)T3.resize();else if(!inited)fitView()},setMapBg:function(v){imgEl.style.visibility=v?"visible":"hidden";if(T3)T3.setMapBg(v)}};
+  return {onShow:function(){if(mode==="3d"&&T3)T3.resize();else if(!inited)fitView()}};
 })();
 
 </script>
