@@ -1,7 +1,7 @@
 # Cartes explorables : Secteur Sirius \& Tyria
 
-> \\\*\\\*Projet de fan, gratuit, non officiel et non commercial.\\\*\\\* Il n’est ni créé, ni approuvé, ni parrainé par \\\[One Page Rules](https://www.onepagerules.com/).
-> \\\*Unofficial, free, non-commercial fan project. Not affiliated with or endorsed by One Page Rules.\\\*
+> **Projet de fan, gratuit, non officiel et non commercial.** Il n’est ni créé, ni approuvé, ni parrainé par [One Page Rules](https://www.onepagerules.com/).
+> *Unofficial, free, non-commercial fan project. Not affiliated with or endorsed by One Page Rules.*
 
 Deux cartes interactives pour se promener dans les univers de **Grimdark Future** (le Secteur Sirius) et d’**Age of Fantasy** (le continent de Tyria), dans le navigateur, sans installation.
 
